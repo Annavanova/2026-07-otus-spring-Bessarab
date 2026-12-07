@@ -1,5 +1,6 @@
 package ru.otus.hw.contrillers;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
@@ -41,10 +42,11 @@ public class CommentControllerTest {
     }
 
     @Test
+    @DisplayName("POST /api/books/{bookId}/comments с пустым text — 400")
     void create_withEmptyText_shouldReturn400() {
         webTestClient.post().uri("/api/books/b1/comments")
                 .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue("""{"text":""}""")
+                .bodyValue("{\"text\":\"\"}")
                 .exchange()
                 .expectStatus().isBadRequest();
 
