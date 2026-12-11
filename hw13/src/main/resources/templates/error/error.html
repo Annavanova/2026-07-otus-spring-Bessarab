@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка</title>
+</head>
+<body>
+<h1>Что-то пошло не так</h1>
+
+<p>Статус: <span th:text="${status}">500</span></p>
+<p>Ошибка: <span th:text="${error}">Internal Server Error</span></p>
+<p>Сообщение: <span th:text="${message}">...</span></p>
+
+<a th:href="@{/books}">← На главную</a>
+</body>
+</html>
