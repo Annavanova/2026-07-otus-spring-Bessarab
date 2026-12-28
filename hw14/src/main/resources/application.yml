@@ -1,0 +1,55 @@
+spring:
+  # ──────────────────────────────────────────────
+  # ИСТОЧНИК: H2 (JPA)
+  # ──────────────────────────────────────────────
+  datasource:
+    url: jdbc:h2:mem:sourcedb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  jpa:
+    hibernate:
+      ddl-auto: none          # схема создаётся через schema.sql
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  # ──────────────────────────────────────────────
+  # ПРИЁМНИК: MongoDB
+  # ──────────────────────────────────────────────
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/targetdb
+      auto-index-creation: true
+
+  # ──────────────────────────────────────────────
+  # SPRING BATCH
+  # ──────────────────────────────────────────────
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: always   # создаёт таблицы BATCH_* в H2
+
+  # ──────────────────────────────────────────────
+  # SPRING SHELL 
+  # ──────────────────────────────────────────────
+  shell:
+    interactive:
+      enabled: true
+
+# ──────────────────────────────────────────────
+# ЛОГИРОВАНИЕ
+# ──────────────────────────────────────────────
+logging:
+  level:
+    org.springframework.jdbc.core: DEBUG
+    org.springframework.batch: INFO
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
